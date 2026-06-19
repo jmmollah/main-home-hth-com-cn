@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jmmollah.github.io/main-home-hth-com-cn/sitemap.xml

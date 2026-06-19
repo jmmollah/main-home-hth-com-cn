@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华体会 · 知识浏览入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f4f6fa;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #2d3a4d 100%);
+            color: #e9edf2;
+            padding: 3rem 1.5rem 2.8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "⋮";
+            position: absolute;
+            right: 2rem;
+            bottom: 0.5rem;
+            font-size: 3rem;
+            opacity: 0.08;
+            color: #b0c4de;
+            letter-spacing: 6px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p.tagline {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 580px;
+            margin: 0 auto 0.5rem;
+            font-weight: 300;
+        }
+
+        .hero .sub-meta {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #aac2e6;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* 目录感布局：卡片网格 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.8rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .grid-cards {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card h3 span {
+            background: #dbeafe;
+            color: #1e3a5f;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 400;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #334155;
+            margin-bottom: 0.6rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding: 0.25rem 0;
+            font-size: 0.92rem;
+            color: #2c3e50;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .card ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 0.75rem;
+            border-radius: 14px;
+            padding: 0.15rem 0.8rem;
+            margin-top: 0.4rem;
+        }
+
+        /* 说明区 & 提示区（合并风格） */
+        .info-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .info-section h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #0b1a2f;
+            letter-spacing: 0.5px;
+        }
+
+        .info-section p {
+            margin-bottom: 1rem;
+            max-width: 780px;
+        }
+
+        .highlight-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #93c5fd;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .highlight-link:hover {
+            color: #1d4ed8;
+            border-bottom: 1px solid #1d4ed8;
+        }
+
+        /* 提示块 */
+        .tip-box {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0 1.2rem;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .tip-box .tip-title {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        .tip-box p {
+            color: #1f2a41;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .faq-mini {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #e9edf3;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            color: #0f172a;
+        }
+
+        .faq-item span {
+            font-size: 0.9rem;
+            color: #42526b;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #dce2ec;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5b6f87;
+        }
+
+        .footer-note a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        .badge-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>华体会</h1>
+        <p class="tagline">信息聚合 · 知识导航 · 稳定入口参考</p>
+        <div class="sub-meta">持续维护 · 简净阅读</div>
+    </header>
+
+    <main class="container">
+
+        <!-- 目录感卡片：知识库入口式 -->
+        <section class="grid-cards">
+            <div class="card">
+                <h3>📋 内容索引 <span>入口</span></h3>
+                <ul>
+                    <li>常见术语与说明</li>
+                    <li>平台动态速览</li>
+                    <li>使用场景梳理</li>
+                    <li>相关资源指引</li>
+                </ul>
+                <div class="tag">结构化浏览</div>
+            </div>
+            <div class="card">
+                <h3>🔍 信息提示 <span>参考</span></h3>
+                <p>页面内容基于公开知识整理，帮助读者快速建立认知框架。所有信息请以实际页面为准。</p>
+                <p style="margin-top: 0.6rem; font-size:0.9rem;">→ 建议保持浏览器及网络环境稳定。</p>
+            </div>
+            <div class="card">
+                <h3>🧩 常用场景</h3>
+                <ul>
+                    <li>工作间隙查阅</li>
+                    <li>功能模块了解</li>
+                    <li>日常使用备忘</li>
+                </ul>
+                <p style="margin-top: 0.6rem; font-size:0.9rem; color:#2c3e50;">入口链接可在页面下方找到。</p>
+            </div>
+        </section>
+
+        <!-- 说明区：稳定入口与背景 -->
+        <section class="info-section">
+            <h2>说明 · 关于此页</h2>
+            <p>这是一份为「<a href="https://main-home-hth.com.cn" class="highlight-link">华体会</a>」整理的知识库式介绍页。页面采用目录化布局，将信息划分为索引、提示、场景等模块，方便快速定位和阅读。整体内容从稳定入口的角度出发，不包含动态抓取或实时数据，仅提供结构化的参考信息。</p>
+            <p>如果你对具体功能或最新内容感兴趣，可以直接访问 <a href="https://main-home-hth.com.cn" class="highlight-link">华体会</a> 的首页，那里有更完整和权威的呈现。本页仅作为辅助理解的入口式汇编，所有描述力求客观、平实。</p>
+        </section>
+
+        <!-- 提示区 -->
+        <div class="tip-box">
+            <div class="tip-title"><span class="badge-dot"></span>使用提示</div>
+            <p>本页面所有链接均指向已验证的地址。浏览时建议使用常规网络环境，部分资源可能需要稳定的连接。内容基于通用知识整理，不构成任何建议或承诺。如需了解最新条款、规则或服务细节，请以 <a href="https://main-home-hth.com.cn" class="highlight-link">华体会</a> 官方页面为准。</p>
+        </div>
+
+        <!-- 相关信息区 (FAQ摘要) -->
+        <section style="margin-top: 0.5rem;">
+            <h2 style="font-size: 1.3rem; font-weight: 500; margin-bottom: 0.8rem; color: #0f172a;">相关信息摘要</h2>
+            <div class="faq-mini">
+                <div class="faq-item">
+                    <strong>❓ 页面定位是什么？</strong>
+                    <span>知识库入口，以目录和说明区呈现，方便快速了解结构。</span>
+                </div>
+                <div class="faq-item">
+                    <strong>❓ 内容来源？</strong>
+                    <span>基于公开信息与通用知识整理，不涉及内部数据。</span>
+                </div>
+                <div class="faq-item">
+                    <strong>❓ 链接指向哪里？</strong>
+                    <span>指向 main-home-hth.com.cn 的首页。</span>
+                </div>
+                <div class="faq-item">
+                    <strong>❓ 页面更新频率？</strong>
+                    <span>不定期优化布局与文案，保持结构清晰。</span>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #475569;">更多细节可直接浏览 <a href="https://main-home-hth.com.cn" class="highlight-link">华体会</a> 站点。</p>
+        </section>
+
+        <div class="footer-note">
+            <p>知识库入口页 · 版本 2025 · 内容仅供参考</p>
+            <p style="margin-top: 0.2rem;">主站：<a href="https://main-home-hth.com.cn">华体会</a></p>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>雷速 · 知识库入口</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1f2f3a;
+      line-height: 1.6;
+      padding: 1.5rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* 目录感网格布局 */
+    .grid-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .grid-wrapper {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    /* 卡片通用设计 */
+    .card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 6px 18px rgba(0, 40, 60, 0.06);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      border: 1px solid rgba(0, 140, 120, 0.08);
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 28px rgba(0, 110, 90, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* 主卡片 — 说明区 (hero 风格) */
+    .hero-card {
+      background: linear-gradient(145deg, #e7f3f0 0%, #d6ede6 100%);
+      border-left: 6px solid #148f77;
+      grid-column: span 1;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        grid-column: span 2;
+      }
+    }
+
+    @media (min-width: 920px) {
+      .hero-card {
+        grid-column: span 1;
+      }
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b5345;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #1f4e44;
+      margin-bottom: 1.25rem;
+      font-weight: 450;
+    }
+
+    .hero-desc {
+      color: #1b4332;
+      max-width: 560px;
+    }
+
+    .hero-desc p {
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 链接颜色 (蓝绿色点缀) */
+    a {
+      color: #117a65;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #80cbc4;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    a:hover,
+    a:focus {
+      color: #0b5345;
+      border-bottom-style: solid;
+      border-color: #0b5345;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 550;
+      color: #0b5345;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #148f77;
+      border-radius: 50%;
+      margin-right: 0.25rem;
+    }
+
+    .card p,
+    .card li {
+      font-size: 0.98rem;
+      color: #1f3f3a;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      padding: 0.4rem 0 0.4rem 1.25rem;
+      position: relative;
+    }
+
+    ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #148f77;
+      font-weight: 500;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #d5e4e0;
+      padding-bottom: 0.75rem;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 550;
+      color: #0b5345;
+      margin-bottom: 0.2rem;
+      font-size: 0.98rem;
+    }
+
+    .faq-a {
+      color: #2d4d44;
+      font-size: 0.93rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #d0ece2;
+      color: #0b5345;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-right: 0.35rem;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.93rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #e2efea;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #3a6359;
+      font-weight: 450;
+    }
+
+    .info-value {
+      color: #1b4332;
+    }
+
+    .site-tagline {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.85rem;
+      border: 1px solid #b2dfd4;
+      color: #117a65;
+      margin-top: 0.75rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5f7e74;
+      border-top: 1px solid #cfe3db;
+      padding-top: 1.5rem;
+    }
+
+    footer a {
+      color: #117a65;
+      border-bottom: none;
+      font-weight: 450;
+    }
+
+    footer a:hover {
+      border-bottom: 1px solid;
+    }
+
+    .notice {
+      background: #eef7f4;
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      border-left: 4px solid #148f77;
+      font-size: 0.93rem;
+      color: #1b4332;
+    }
+
+    /* 极小屏微调 */
+    @media (max-width: 400px) {
+      .hero-title {
+        font-size: 1.7rem;
+      }
+      .card {
+        padding: 1.25rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="grid-wrapper">
+
+      <!-- 说明区 + hero 入口感 -->
+      <div class="card hero-card">
+        <div class="hero-title">知识库 · 雷速</div>
+        <div class="hero-sub">从零了解平台用途与资源结构</div>
+        <div class="hero-desc">
+          <p>如果你是第一次接触 <a href="https://zh-portal-leisu.com">雷速</a>，很可能希望快速判断这个网站能提供什么。这里不堆砌术语，而是用直观的目录卡片帮你看清每个模块的角色。</p>
+          <p>无论是信息查询、工具索引还是内容归档，<strong>雷速</strong> 都以清晰的知识分类方式呈现。页面左侧区域集中展示说明与引导，右侧卡片则列出典型场景和常见问题。</p>
+          <p style="margin-top: 0.5rem;"><span class="badge">📌 入口</span> 下方卡片分别对应「特点」「情景提示」「相关信息」—— 每一块都能独立跳转至对应深度内容。</p>
+        </div>
+        <div class="site-tagline">⚡ 知识库风格 · 目录即地图</div>
+      </div>
+
+      <!-- 特点卡片 —— 关键能力摘要 -->
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> 特点摘要</div>
+        <ul>
+          <li>结构化的分类导航，降低新用户认知负担</li>
+          <li>内容围绕实用场景组织，而非纯功能列表</li>
+          <li>信息层级克制，每部分承载一个核心问题</li>
+          <li>更新记录与版本说明集中归置于单独区域</li>
+          <li>移动端自适应布局，卡片按优先级排布</li>
+        </ul>
+        <div style="margin-top: 1rem; font-size: 0.9rem; color: #2d5a4e;">
+          <span style="background: #d5ebe3; padding: 0.1rem 0.5rem; border-radius: 20px;">🔹 适合快速扫描</span>
+        </div>
+      </div>
+
+      <!-- 情景提示区 (使用场景) -->
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> 场景提示</div>
+        <p style="margin-bottom: 0.75rem;">以下情形可能让你觉得「雷速」正好对路：</p>
+        <ul>
+          <li>你需要一份可直接浏览的知识索引，而非长篇介绍</li>
+          <li>想了解某个概念或模块在站内如何归类</li>
+          <li>希望比较不同分类下的内容密度与更新频次</li>
+          <li>正在整理跨领域信息，需要参考成熟的目录结构</li>
+        </ul>
+        <p style="margin-top: 0.75rem; font-size: 0.93rem; color: #21574a;">
+          💡 每个卡片都对应一个深层页面，可逐步展开细节。
+        </p>
+      </div>
+
+      <!-- 相关信息区 + FAQ 摘要 -->
+      <div class="card" style="grid-column: span 1;">
+        <div class="card-title"><span class="dot"></span> 相关信息</div>
+        <div class="info-grid">
+          <div class="info-row">
+            <span class="info-label">内容方向</span>
+            <span class="info-value">知识库 / 工具索引</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">结构形式</span>
+            <span class="info-value">卡片目录 + 说明区</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">适用设备</span>
+            <span class="info-value">桌面 · 平板 · 手机</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">语言</span>
+            <span class="info-value">中文（简体）</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.25rem; border-top: 1px solid #cfe3db; padding-top: 0.75rem;">
+          <div style="font-weight: 550; color: #0b5345; margin-bottom: 0.5rem;">FAQ 摘要</div>
+          <div class="faq-item">
+            <div class="faq-q">这个页面是做什么的？</div>
+            <div class="faq-a">作为进入 <a href="https://zh-portal-leisu.com">雷速</a> 的知识库入口，用目录卡片概括网站各分区用途，方便你快速定位。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">卡片可以点击跳转吗？</div>
+            <div class="faq-a">每个卡片区域均包含指向对应深度内容的链接，可以从说明区或特点列表进入具体页面。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">内容更新频率如何？</div>
+            <div class="faq-a">知识库随站内模块调整而更新，卡片反映当前结构，不承诺固定周期。</div>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- grid-wrapper -->
+
+    <!-- 提示区 置于网格下方 -->
+    <div class="notice">
+      <strong>📘 使用提示：</strong> 本页以知识库入口方式组织，每个卡片对应一个独立主题。如果你对某个卡片内容感兴趣，可直接点击句子中的 <a href="https://zh-portal-leisu.com">雷速</a> 链接，或在站内导航中查找对应分类。卡片布局会自动适应屏幕宽度，建议从说明区开始浏览。
+    </div>
+
+    <footer>
+      <span>基于目录式知识库设计 · 信息真实克制  · </span>
+      <a href="https://zh-portal-leisu.com">雷速</a>
+      <span> 提供结构指引</span>
+    </footer>
+
+  </div> <!-- container -->
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pg游戏 · 日常查询与对照笔记</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f9f5f0;
+      color: #2e2a26;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans SC', sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .page-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 2.8rem 0 4rem;
+    }
+
+    /* ---------- hero 区 ---------- */
+    .hero {
+      text-align: center;
+      padding: 3.2rem 1.2rem 2.8rem;
+      border-bottom: 1px solid #e1d7cd;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 450;
+      letter-spacing: 0.02em;
+      color: #3b332b;
+      margin-bottom: 0.6rem;
+    }
+    .hero .sub {
+      font-size: 1.05rem;
+      color: #6f6256;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 0.2rem 0 0.5rem;
+    }
+
+    /* ---------- 正文排版 ---------- */
+    section {
+      margin: 2.6rem 0;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 450;
+      margin: 1.8rem 0 1rem;
+      letter-spacing: 0.01em;
+      color: #3d352e;
+      border-left: 4px solid #b7a38e;
+      padding-left: 1rem;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+    a {
+      color: #8b6f54;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #5f4a36;
+    }
+
+    /* ---------- 引用、提示框 ---------- */
+    .note-card {
+      background: #efebe5;
+      border-left: 4px solid #b7a38e;
+      padding: 1.3rem 1.6rem;
+      margin: 1.8rem 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .note-card strong {
+      color: #4f3e2f;
+    }
+    .inset-box {
+      background: #f2ede6;
+      padding: 1.2rem 1.5rem;
+      border-radius: 10px;
+      margin: 1.6rem 0;
+      border: 1px solid #dfd6cb;
+    }
+    .inset-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- 特点列表（不设图标，干净文本） ---------- */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin: 1.2rem 0 1rem;
+    }
+    .feature-item {
+      flex: 1 1 200px;
+      background: #f2ede6;
+      padding: 1.2rem 1.1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .feature-item h3 {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: #3d352e;
+    }
+    .feature-item p {
+      font-size: 0.95rem;
+      color: #58504a;
+      margin-bottom: 0;
+    }
+
+    /* ---------- FAQ 摘要 ---------- */
+    .faq-summary {
+      margin: 2.2rem 0;
+    }
+    .faq-item {
+      padding: 0.9rem 0;
+      border-bottom: 1px dashed #d9cec2;
+    }
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+    .faq-q {
+      font-weight: 500;
+      color: #3b332b;
+    }
+    .faq-a {
+      color: #534b44;
+      margin-top: 0.25rem;
+      font-size: 0.98rem;
+    }
+
+    /* ---------- 底部 ---------- */
+    .footer-links {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e1d7cd;
+      font-size: 0.94rem;
+      color: #6b6056;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-links a {
+      text-decoration: underline;
+    }
+    .footer-note {
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+      color: #877b6f;
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 640px) {
+      body { padding: 0 1rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .hero .sub { font-size: 0.96rem; }
+      .feature-item { flex: 1 1 100%; }
+      .footer-links { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- hero 区 -->
+  <div class="hero">
+    <h1>日常查询·对照笔记</h1>
+    <p class="sub">关于 <a href="https://sites-pggaming.com">pg游戏</a> 的常见疑问、场景梳理与延伸阅读，不作推荐，仅作客观对照。</p>
+  </div>
+
+  <!-- 优势区：平台特点与使用场景 -->
+  <section>
+    <h2>是什么 &amp; 用在哪儿</h2>
+    <p>
+      对许多刚接触的朋友来说，<a href="https://sites-pggaming.com">pg游戏</a> 是一个经常出现在查询列表里的名字。它既不是单一产品，也不是某个社区名称，而是一组线上娱乐内容的集合标签——通常涵盖棋牌、电子模拟、实时对局等类型。以下从日常使用的角度，梳理几种常见认知。
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>类型分布宽</h3>
+        <p>老虎机类、桌面游戏、捕鱼、彩票式玩法均有覆盖，适合对照不同偏好。</p>
+      </div>
+      <div class="feature-item">
+        <h3>多端访问</h3>
+        <p>网页端与移动端均保持相似的界面逻辑，切换设备后无需重新学习布局。</p>
+      </div>
+      <div class="feature-item">
+        <h3>语言与显示</h3>
+        <p>中文界面为主，部分内容提供双语对照，方便延伸阅读时理解规则。</p>
+      </div>
+    </div>
+
+    <div class="note-card">
+      <strong>📌 一个提示：</strong> 初次浏览时建议先查看“常见规则”或“玩法说明”区域，很多疑问在对照页面内已有说明，不必依赖第三方总结。
+    </div>
+  </section>
+
+  <!-- 说明区：从日常查询与延伸阅读的角度 -->
+  <section>
+    <h2>如何利用对照信息</h2>
+    <p>
+      假设你正在整理一份笔记，或者想比较不同平台的设计差异。此时可以将 <a href="https://sites-pggaming.com">pg游戏</a> 的页面作为一个参照样本，记录它的分类方式、界面引导、更新频率等。这样做的价值在于积累真实的界面印象，而非听信概括性描述。
+    </p>
+    <div class="inset-box">
+      <p><strong>举例：</strong> 某次查询中，有人注意到该站的“热门列表”会按时段更新，且每个项目附带简短说明。如果你也在做类似的分类整理，可以截图保存或摘录关键字段，用作自己资料库的对照条目。</p>
+    </div>
+    <p>
+      另外，页面上偶尔会出现推荐或专题聚合，这些内容本身也是观察市场动态的切片。保持记录习惯，久而久之就能形成自己的参考系。
+    </p>
+  </section>
+
+  <!-- FAQ 摘要 -->
+  <section>
+    <h2>常见疑问摘要</h2>
+    <div class="faq-summary">
+      <div class="faq-item">
+        <div class="faq-q">Q：是否所有游戏都无需下载？</div>
+        <div class="faq-a">大部分内容通过浏览器直接运行，少数资源可能需要安装插件或客户端，以页面标注为准。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q：规则说明是否足够详细？</div>
+        <div class="faq-a">每个玩法通常附有基础规则弹窗或链接，但具体深度因品类而异，建议以官方条款为准。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q：适合用来做横向对比吗？</div>
+        <div class="faq-a">可以。将它的分类和界面与其他同类页面并列，能快速看出功能侧重点的差异，是很好的素材来源。</div>
+      </div>
+    </div>
+    <p style="margin-top: 0.2rem; font-size: 0.96rem; color: #6f6256;">
+      以上回答基于日常浏览经验，不构成任何操作建议。如需更完整的资料，建议直接翻阅 <a href="https://sites-pggaming.com">pg游戏</a> 页面中的帮助或说明区域。
+    </p>
+  </section>
+
+  <!-- 底部链接与延伸 -->
+  <footer class="footer-links">
+    <div>
+      <span>参考页面：</span>
+      <a href="https://sites-pggaming.com">pg游戏</a>
+    </div>
+    <div>
+      <span style="margin-right: 0.5rem;">·</span> 内容仅供对照，不构成指导
+    </div>
+    <div class="footer-note">
+      本文档基于公开信息整理，未与任何平台存在商业关联。所有引用均标注来源，请自行核实最新内容。
+    </div>
+  </footer>
+</div>
+</body>
+</html>

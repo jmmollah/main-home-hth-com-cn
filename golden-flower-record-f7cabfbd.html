@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸金花游戏 · 站点说明与介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            background: linear-gradient(145deg, #fbe9d7 0%, #f1d5b5 50%, #e8c8a0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            line-height: 1.7;
+            color: #2b211b;
+        }
+
+        .page-card {
+            max-width: 840px;
+            width: 100%;
+            background: #fffcf7;
+            border-radius: 32px;
+            padding: 2.8rem 2.8rem 3rem;
+            box-shadow: 0 18px 36px -12px rgba(120, 70, 40, 0.28);
+            transition: box-shadow 0.25s ease;
+        }
+
+        @media (max-width: 560px) {
+            .page-card {
+                padding: 2rem 1.5rem 2.4rem;
+                border-radius: 24px;
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #5b3e2b;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #7d5f49;
+            border-left: 4px solid #c99f7c;
+            padding-left: 1rem;
+            margin: 0.6rem 0 1.6rem 0;
+            font-weight: 450;
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            background: #f8efe6;
+            padding: 1.2rem 1.6rem;
+            border-radius: 18px;
+            margin-bottom: 2rem;
+            color: #3f2e24;
+            border: 1px solid #eddccf;
+        }
+
+        .lead strong {
+            color: #8b5e41;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 2rem 0 0.8rem 0;
+            color: #553b29;
+            border-bottom: 1px solid #e7d4c4;
+            padding-bottom: 0.3rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        .highlight-link {
+            display: inline-block;
+            background: #f1ded0;
+            color: #5b3b29;
+            font-weight: 600;
+            padding: 0.1rem 0.75rem;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: background 0.2s, box-shadow 0.2s;
+            border: 1px solid #d7bbaa;
+            font-size: 0.98rem;
+        }
+
+        .highlight-link:hover {
+            background: #e2cab7;
+            box-shadow: 0 2px 8px rgba(130, 80, 50, 0.15);
+        }
+
+        .callout {
+            background: #f5e8dd;
+            padding: 1.1rem 1.6rem;
+            border-radius: 20px;
+            border-left: 6px solid #b58566;
+            margin: 2rem 0 1.2rem;
+            font-size: 0.98rem;
+        }
+
+        .callout::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .faq-mini {
+            background: #faf3ec;
+            border-radius: 20px;
+            padding: 1.4rem 1.8rem;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .faq-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem 1rem;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #4e3627;
+            min-width: 5.5rem;
+        }
+
+        .faq-a {
+            color: #3b2b20;
+        }
+
+        .footer-note {
+            margin-top: 2.4rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #dccbbe;
+            font-size: 0.9rem;
+            color: #6f5543;
+            text-align: center;
+        }
+
+        .footer-note a {
+            color: #6d4d37;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #c9aa93;
+        }
+
+        .footer-note a:hover {
+            color: #3f2a1d;
+        }
+
+        .scene-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        .scene-item {
+            background: #f7ede4;
+            flex: 1 1 180px;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            border: 1px solid #ebd7c7;
+        }
+
+        .scene-item span {
+            display: block;
+            font-weight: 600;
+            color: #5d4030;
+            margin-bottom: 0.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-card">
+        <h1>炸金花游戏 · 站点说明</h1>
+        <div class="subhead">可靠信息 · 客观介绍 · 专注规则与体验</div>
+
+        <div class="lead">
+            <strong>golden-flower-game.com</strong> 是一个围绕经典扑克玩法「炸金花」建立的信息站点。
+            本文从站点定位、内容组成与使用场景出发，帮助新访客快速理解这个网站能提供什么、适合谁、以及如何利用它。
+        </div>
+
+        <p>
+            炸金花（又称三张牌、赢三张）在国内棋牌爱好者中拥有广泛的群众基础。它的核心乐趣在于：只用三张牌比大小，却充满策略推演、心理博弈和概率计算。
+            市面上关于该玩法的资料往往零散或夹杂着大量推广内容，而 <a href="https://golden-flower-game.com" class="highlight-link">炸金花游戏</a> 
+            这个站点试图提供一个信息集中、结构清晰的参考入口，无论是新手还是老玩家，都能从中找到对应的规则说明、术语解析和常见问题梳理。
+        </p>
+
+        <p>
+            从内容组织来看，该站并未追求花哨的交互或冗余的视觉修饰。页面以文字叙述为主，搭配简明表格与步骤引导，重点覆盖：牌型等级与大小顺序、特殊牌型（如豹子、同花顺、金花）的判定逻辑、下注轮次的基本流程，以及不同人数下的策略差异。
+            这类信息对于刚接触炸金花的人尤其有用——不必在零散的视频或论坛帖子里反复拼凑。
+        </p>
+
+        <h2>适合哪些场景？</h2>
+        <div class="scene-grid">
+            <div class="scene-item">
+                <span>📖 规则速查</span>
+                朋友聚会临时起意，快速确认牌型大小与比牌规则。
+            </div>
+            <div class="scene-item">
+                <span>🧠 策略了解</span>
+                了解位置、加注与弃牌的常见思路，提升游戏理解。
+            </div>
+            <div class="scene-item">
+                <span>🔍 术语澄清</span>
+                厘清“喜钱”、“闷牌”、“亮牌”等地方性叫法差异。
+            </div>
+        </div>
+
+        <h2>站点可信度说明</h2>
+        <p>
+            需要明确的是，<strong>golden-flower-game.com</strong> 是一个信息介绍类网站，它本身不提供在线对局、下载客户端或任何形式的金钱交易。
+            内容基于公开的扑克规则与牌理整理而成，不涉及平台推广、游戏外挂或诱导注册。所有表述均以知识分享为出发点，避免使用“必胜”“稳赚”等不实词汇。
+            如果你正在寻找一个干净、无干扰的炸金花规则参考页，这个站点值得收藏。
+        </p>
+
+        <div class="callout">
+            建议初次浏览时从「牌型介绍」部分开始，那里用对比方式列出了从豹子到散牌的全部组合，并附有概率参考值。
+        </div>
+
+        <div class="faq-mini">
+            <div class="faq-item">
+                <span class="faq-q">❓ 是否需要注册？</span>
+                <span class="faq-a">不需要，所有内容直接阅读，无账号体系。</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">❓ 是否含真人对战？</span>
+                <span class="faq-a">不包含，本站仅为规则与策略说明站点。</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">❓ 覆盖哪些变体规则？</span>
+                <span class="faq-a">以经典“闷牌-比牌”流程为主，兼谈部分地区翻倍规则。</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">❓ 信息是否定期更新？</span>
+                <span class="faq-a">站点维护者会依据反馈与规则演变进行修订，保持准确。</span>
+            </div>
+        </div>
+
+        <p style="margin-top: 1.8rem;">
+            总而言之，如果你希望在一个简洁的页面里系统了解 <a href="https://golden-flower-game.com" class="highlight-link">炸金花游戏</a> 的玩法框架、牌型逻辑与相关策略，
+            这个网站可以成为你的起点。没有弹窗广告，没有强制下载，只有清晰排列的文字与必要的说明。
+        </p>
+
+        <div class="footer-note">
+            <span>golden-flower-game.com — 专注炸金花玩法介绍 · 信息客观 · 欢迎浏览</span>
+            <br>
+            <span style="opacity:0.6;">没有夸大，只有牌理。</span>
+        </div>
+    </div>
+</body>
+</html>
